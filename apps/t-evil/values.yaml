@@ -1,3 +1,0 @@
-name: podinfo
-image: {repository: ghcr.io/stefanprodan/podinfo, tag: "7.1.0"}
-port: 9898

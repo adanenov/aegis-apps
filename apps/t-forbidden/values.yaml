@@ -1,4 +1,0 @@
-image: {repository: ghcr.io/stefanprodan/podinfo, tag: latest}
-port: 80
-runAsUser: 0
-privileged: true
