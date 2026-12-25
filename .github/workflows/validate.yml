@@ -1,0 +1,35 @@
+name: Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: adanenov/aegis-platform
+          path: platform
+      - uses: azure/setup-helm@v4
+      - name: Render every application with the platform chart
+        run: |
+          failed=0
+          shopt -s nullglob
+          for dir in apps/*/; do
+            name=$(basename "$dir")
+            if helm template "$name" platform/gitops/charts/app -n "app-$name" \
+              -f "${dir}values.yaml" --set-string "name=$name" >/dev/null; then
+              echo "ok: $name"
+            else
+              echo "::error::apps/$name"
+              failed=1
+            fi
+          done
+          exit $failed
